@@ -248,3 +248,36 @@ p{margin:0}
 .nf{min-height:100svh;display:grid;place-items:center;text-align:center;padding:100px 16px}
 .nf h1{font-size:clamp(60px,18vw,140px);font-weight:900;letter-spacing:-.05em;margin-bottom:10px}
 .nf p{color:var(--muted);margin-bottom:26px}
+
+/* Contact form */
+.contact-card{display:grid;gap:34px;text-align:left;align-items:start}
+.contact-intro{display:flex;flex-direction:column;align-items:center;text-align:center}
+.contact-intro .btn{margin-top:4px}
+.cform{display:grid;gap:16px;width:100%;padding:22px 18px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.field{display:grid;gap:8px}
+.field-row{display:grid;gap:16px}
+.field label{font:600 14px/1.2 var(--body);color:var(--text)}
+.req{font-weight:400;font-size:12px;color:var(--gold);margin-left:6px}
+.cform input,.cform select,.cform textarea{width:100%;min-height:52px;padding:14px 16px;font:400 16px/1.4 var(--body);color:var(--text);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:12px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
+.cform textarea{min-height:120px;resize:vertical}
+.cform select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.cform select option{background:#141414;color:var(--text)}
+.cform ::placeholder{color:#7d776a}
+.cform input:focus,.cform select:focus,.cform textarea:focus{border-color:var(--gold);background:rgba(255,204,0,.05);box-shadow:0 0 0 3px rgba(255,204,0,.18)}
+.cform input:user-invalid{border-color:#ff7a5a}
+.btn-block{width:100%}
+.form-note{font-size:13px;color:var(--muted);text-align:center}
+.form-note a{color:var(--gold)}
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media (min-width:640px){.field-row{grid-template-columns:1fr 1fr}.cform{padding:28px}}
+@media (min-width:960px){
+  .contact-card{grid-template-columns:.9fr 1.1fr;gap:48px;padding:56px}
+  .contact-intro{align-items:flex-start;text-align:left}
+  .contact-intro .sub{margin-left:0}
+  .contact-intro .email-line{justify-content:flex-start}
+}
+/* Thanks page */
+.thanks{min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 16px 60px}
+.thanks img{width:120px;height:120px;border-radius:50%;margin:0 auto 24px;box-shadow:0 0 0 1px rgba(255,204,0,.4),0 0 60px -10px rgba(255,204,0,.55)}
+.thanks h1{font-size:clamp(36px,9vw,64px);font-weight:900;margin-bottom:14px}
+.thanks p{color:var(--muted);max-width:44ch;margin:0 auto 26px}

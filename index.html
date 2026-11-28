@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Poppins:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"ClipFar","url":"https://clipfar.github.io/","logo":"https://clipfar.github.io/assets/img/icon-512.png","email":"clipfar24@gmail.com","description":"Vertical clips from streams, ready for TikTok, YouTube Shorts and Reels.","makesOffer":[
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"ClipFar","url":"https://clipfar.github.io/","logo":"https://clipfar.github.io/assets/img/icon-512.png","description":"Vertical clips from streams, ready for TikTok, YouTube Shorts and Reels.","makesOffer":[
 {"@type":"Offer","name":"Trial week","price":"29","priceCurrency":"USD"},
 {"@type":"Offer","name":"Starter","price":"59","priceCurrency":"USD"},
 {"@type":"Offer","name":"Growth","price":"119","priceCurrency":"USD"},
@@ -50,7 +50,7 @@
     <a href="#plans">Plans</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn-sm btn-ghost" href="mailto:clipfar24@gmail.com?subject=3%20free%20clips">Email us</a>
+  <a class="btn btn-sm btn-ghost" href="#contact" data-contact>Contact</a>
 </header>
 
 <main id="main">
@@ -71,7 +71,7 @@
       <h1 id="hero-title">You stream.<br><span class="grad">We cut the clips.</span></h1>
       <p class="lede">Vertical clips from your streams, ready to post. The first three are free, so you judge the work before you pay a cent.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:clipfar24@gmail.com?subject=3%20free%20clips&amp;body=My%20channel%3A%20%0AGame%20I%20stream%3A%20">Get 3 free clips</a>
+        <a class="btn btn-primary" href="#contact" data-contact>Get 3 free clips</a>
         <a class="btn btn-ghost" href="#plans">See plans</a>
       </div>
       <ul class="hero-facts" aria-label="Key facts">
@@ -191,7 +191,7 @@
           <li>Take a plan within 7 days and the $29 comes off your first month</li>
           <li>Extra clips $6 each</li>
         </ul>
-        <a class="btn btn-ghost" href="mailto:clipfar24@gmail.com?subject=Trial%20week">Ask about the trial</a>
+        <a class="btn btn-ghost" href="#contact" data-contact data-plan="Trial ($29)">Start the trial</a>
       </article>
 
       <article class="glass plan reveal">
@@ -204,7 +204,7 @@
           <li>Captions, facecam bubble, hook, bleeps</li>
           <li>1 fix per clip</li>
         </ul>
-        <a class="btn btn-ghost" href="mailto:clipfar24@gmail.com?subject=Starter%20plan">Ask about Starter</a>
+        <a class="btn btn-ghost" href="#contact" data-contact data-plan="Starter ($59/month)">Choose Starter</a>
       </article>
 
       <article class="glass plan plan-hot reveal">
@@ -218,7 +218,7 @@
           <li>Titles, captions, hashtags and covers</li>
           <li>Monthly look at what worked</li>
         </ul>
-        <a class="btn btn-primary" href="mailto:clipfar24@gmail.com?subject=Growth%20plan">Ask about Growth</a>
+        <a class="btn btn-primary" href="#contact" data-contact data-plan="Growth ($119/month)">Choose Growth</a>
       </article>
 
       <article class="glass plan reveal">
@@ -232,7 +232,7 @@
           <li>2 fixes per clip</li>
           <li>We schedule your YouTube Shorts. No password needed</li>
         </ul>
-        <a class="btn btn-ghost" href="mailto:clipfar24@gmail.com?subject=Full%20plan">Ask about Full</a>
+        <a class="btn btn-ghost" href="#contact" data-contact data-plan="Full ($249/month)">Choose Full</a>
       </article>
     </div>
   </div>
@@ -256,19 +256,16 @@
 </section>
 
 <!-- CONTACT -->
-<section class="section contact" id="contact" aria-labelledby="contact-title">
+<section class="section contact" id="contact-section" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="contact-card glass reveal">
       <div class="contact-intro">
         <img class="contact-logo" src="assets/img/logo-480.webp" width="160" height="160" alt="ClipFar logo: a striped yellow sunset with two palm trees" loading="lazy">
         <h2 id="contact-title">Send your channel.<br><span class="grad">Get 3 clips.</span></h2>
-        <p class="sub">Fill in the form, or email your channel link and the game you stream.</p>
-        <p class="email-line"><span class="email">clipfar24@gmail.com</span>
-          <button class="copy" type="button" data-copy="clipfar24@gmail.com">Copy</button></p>
-        <a class="btn btn-ghost" href="mailto:clipfar24@gmail.com?subject=3%20free%20clips&amp;body=My%20channel%3A%20%0AGame%20I%20stream%3A%20">Open in your email app</a>
+        <p class="sub">Tell us your channel and the game you stream. We reply by email with your 3 free clips, or with questions about the plan you picked.</p>
       </div>
 
-      <form class="cform" action="https://formsubmit.co/6e9c66bb2b443353e428c218ac2c2edb" method="POST" accept-charset="UTF-8">
+      <form class="cform" id="contact" action="https://formsubmit.co/6e9c66bb2b443353e428c218ac2c2edb" method="POST" accept-charset="UTF-8">
         <input type="hidden" name="_subject" value="New ClipFar request">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
@@ -303,6 +300,16 @@
           </div>
         </div>
         <div class="field">
+          <label for="f-plan">Plan</label>
+          <select id="f-plan" name="plan">
+            <option>Not sure yet</option>
+            <option>Trial ($29)</option>
+            <option>Starter ($59/month)</option>
+            <option>Growth ($119/month)</option>
+            <option>Full ($249/month)</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="f-msg">Message</label>
           <textarea id="f-msg" name="message" rows="4" maxlength="2000"></textarea>
         </div>
@@ -321,7 +328,7 @@
     <nav class="foot-links" aria-label="Legal">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
-      <a href="mailto:clipfar24@gmail.com">clipfar24@gmail.com</a>
+      <span class="foot-email">clipfar24@gmail.com</span>
     </nav>
   </div>
   <p class="wrap foot-note">IShowSpeed, GTA, YouTube, TikTok and Instagram are trademarks of their owners. ClipFar is not affiliated with or endorsed by them.</p>

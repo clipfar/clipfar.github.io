@@ -281,3 +281,7 @@ p{margin:0}
 .thanks img{width:120px;height:120px;border-radius:50%;margin:0 auto 24px;box-shadow:0 0 0 1px rgba(255,204,0,.4),0 0 60px -10px rgba(255,204,0,.55)}
 .thanks h1{font-size:clamp(36px,9vw,64px);font-weight:900;margin-bottom:14px}
 .thanks p{color:var(--muted);max-width:44ch;margin:0 auto 26px}
+
+/* Header actions on inner pages; footer email (plain text) */
+.top-actions{display:flex;gap:8px;align-items:center}
+.foot-email{color:var(--gold);user-select:all}

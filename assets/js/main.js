@@ -45,14 +45,42 @@
     });
   });
 
-  // Copy email
-  document.querySelectorAll('.copy').forEach(b => {
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
-      catch { b.textContent = 'Select it above'; }
-      setTimeout(() => { b.textContent = 'Copy'; }, 2000);
-    });
+  // Contact buttons: every one is a plain link to #contact (the form itself), so the
+  // browser's own anchor scroll takes the visitor there, even without JS. JS only
+  // pre-selects the plan and puts the cursor in the first field.
+  const form = document.getElementById('contact');
+  const planSel = document.getElementById('f-plan');
+  const firstField = document.getElementById('f-name');
+  const prepForm = plan => {
+    if (!form) return;
+    if (plan && planSel) {
+      const opt = [...planSel.options].find(o => o.value === plan || o.text === plan);
+      if (opt) planSel.value = opt.value;
+    }
+    form.closest('.reveal')?.classList.add('in');
+    // focus after the browser's own jump to #contact (which would otherwise take focus back)
+    setTimeout(() => firstField?.focus({ preventScroll: true }), 50);
+  };
+  document.querySelectorAll('[data-contact]').forEach(el => {
+    el.addEventListener('click', () => prepForm(el.dataset.plan));
   });
+  if (location.hash === '#contact') {                 // arriving from another page
+    prepForm(null);
+    // Keep the form in view while fonts, images and the 3D hero settle, unless the visitor scrolls.
+    let userMoved = false;
+    const stop = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => window.addEventListener(t, stop, { once: true, passive: true }));
+    const pin = () => {
+      if (userMoved) return;
+      const top = form.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.4) form.scrollIntoView({ behavior: 'instant', block: 'start' });
+    };
+    const ro = new ResizeObserver(pin);
+    ro.observe(document.body);
+    window.addEventListener('load', () => { pin(); firstField?.focus({ preventScroll: true }); }, { once: true });
+    document.fonts?.ready.then(pin);
+    setTimeout(() => ro.disconnect(), 4000);
+  }
 
   // Hero: 3D scene, or static art if reduced motion / no WebGL
   const hero = document.querySelector('.hero');

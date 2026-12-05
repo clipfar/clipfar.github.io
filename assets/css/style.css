@@ -131,6 +131,14 @@ p{margin:0}
 .short h3{font:600 15px/1.35 var(--body);margin-bottom:8px;color:var(--text)}
 .yt-link{font-size:13px;color:var(--muted);text-underline-offset:3px}
 .yt-link:hover{color:var(--gold)}
+/* Showreel */
+.reel{background:var(--bg)}
+.reel-phone{display:flex;justify-content:center}
+.reel-phone .phone3d{width:100%;max-width:320px}
+.reel-phone .phone-frame{--ry:0deg}
+.reel-phone .phone-frame::after{display:none}
+.reel-video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:26px;background:#000}
+.reel .honest{margin-left:auto;margin-right:auto}
 .honest{margin-top:20px;padding:16px 18px;border-left:2px solid var(--gold);background:rgba(255,204,0,.05);border-radius:0 12px 12px 0;color:var(--muted);font-size:14px;max-width:72ch}
 
 /* How */

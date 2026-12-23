@@ -29,44 +29,33 @@
     items.forEach(el => io.observe(el));
   }
 
-  // YouTube Shorts: click-to-load (keeps the page light)
-  document.querySelectorAll('.yt').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.id;
-      const f = document.createElement('iframe');
-      f.className = 'yt-frame';
-      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
-      f.title = btn.getAttribute('aria-label').replace('Play Short: ', '');
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      btn.closest('.phone-frame').classList.add('playing');
-      btn.replaceWith(f);
-    });
-  });
+  // Samples: only one plays at a time
+  const clips = [...document.querySelectorAll('.sample')];
+  clips.forEach(v => v.addEventListener('play', () => clips.forEach(o => { if (o !== v) o.pause(); })));
 
-  // Contact buttons: every one is a plain link to #contact (the form itself), so the
-  // browser's own anchor scroll takes the visitor there, even without JS. JS only
-  // pre-selects the plan and puts the cursor in the first field.
+  // Hero sample: muted loop; stays still for visitors who asked for less motion
+  const heroVideo = document.querySelector('.hero-video');
+  if (heroVideo) {
+    if (reduce) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); heroVideo.controls = true; }
+    else heroVideo.play?.().catch(() => { heroVideo.controls = true; });
+  }
+
+  // Contact buttons are plain links to #contact (the form itself), so they work without JS.
+  // JS only puts the cursor in the first field.
   const form = document.getElementById('contact');
-  const planSel = document.getElementById('f-plan');
   const firstField = document.getElementById('f-name');
-  const prepForm = plan => {
+  const prepForm = () => {
     if (!form) return;
-    if (plan && planSel) {
-      const opt = [...planSel.options].find(o => o.value === plan || o.text === plan);
-      if (opt) planSel.value = opt.value;
-    }
     form.closest('.reveal')?.classList.add('in');
     // focus after the browser's own jump to #contact (which would otherwise take focus back)
     setTimeout(() => firstField?.focus({ preventScroll: true }), 50);
   };
   document.querySelectorAll('[data-contact]').forEach(el => {
-    el.addEventListener('click', () => prepForm(el.dataset.plan));
+    el.addEventListener('click', () => prepForm());
   });
   if (location.hash === '#contact') {                 // arriving from another page
-    prepForm(null);
-    // Keep the form in view while fonts, images and the 3D hero settle, unless the visitor scrolls.
+    prepForm();
+    // Keep the form in view while fonts, and images settle, unless the visitor scrolls.
     let userMoved = false;
     const stop = () => { userMoved = true; };
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => window.addEventListener(t, stop, { once: true, passive: true }));
@@ -81,16 +70,4 @@
     document.fonts?.ready.then(pin);
     setTimeout(() => ro.disconnect(), 4000);
   }
-
-  // Hero: 3D scene, or static art if reduced motion / no WebGL
-  const hero = document.querySelector('.hero');
-  const canvas = hero.querySelector('.hero-canvas');
-  const hasGL = (() => {
-    try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
-    catch { return false; }
-  })();
-  if (reduce || !hasGL) { hero.classList.add('static'); return; }
-  import('./hero.bundle.js')
-    .then(m => m.initHero({ hero, canvas, stage: hero.querySelector('.hero-stage') }))
-    .catch(err => { console.warn('3D hero unavailable', err); hero.classList.add('static'); });
 })();

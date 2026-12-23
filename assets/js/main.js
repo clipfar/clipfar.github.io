@@ -40,34 +40,40 @@
     else heroVideo.play?.().catch(() => { heroVideo.controls = true; });
   }
 
-  // Contact buttons are plain links to #contact (the form itself), so they work without JS.
-  // JS only puts the cursor in the first field.
-  const form = document.getElementById('contact');
-  const firstField = document.getElementById('f-name');
-  const prepForm = () => {
-    if (!form) return;
-    form.closest('.reveal')?.classList.add('in');
-    // focus after the browser's own jump to #contact (which would otherwise take focus back)
-    setTimeout(() => firstField?.focus({ preventScroll: true }), 50);
-  };
-  document.querySelectorAll('[data-contact]').forEach(el => {
-    el.addEventListener('click', () => prepForm());
-  });
-  if (location.hash === '#contact') {                 // arriving from another page
-    prepForm();
-    // Keep the form in view while fonts, and images settle, unless the visitor scrolls.
+  // Contact buttons are plain links to the #contact section, so they work without JS.
+  const contact = document.getElementById('contact');
+  const showContact = () => contact?.querySelector('.reveal')?.classList.add('in');
+  document.querySelectorAll('[data-contact]').forEach(el => el.addEventListener('click', showContact));
+  if (location.hash === '#contact' && contact) {      // arriving from another page
+    showContact();
+    // Keep the section in view while fonts and images settle, unless the visitor scrolls.
     let userMoved = false;
-    const stop = () => { userMoved = true; };
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => window.addEventListener(t, stop, { once: true, passive: true }));
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => window.addEventListener(t, () => { userMoved = true; }, { once: true, passive: true }));
     const pin = () => {
-      if (userMoved) return;
-      const top = form.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight * 0.4) form.scrollIntoView({ behavior: 'instant', block: 'start' });
+      const top = contact.getBoundingClientRect().top;
+      if (!userMoved && (top < 0 || top > window.innerHeight * 0.4)) contact.scrollIntoView({ behavior: 'instant', block: 'start' });
     };
     const ro = new ResizeObserver(pin);
     ro.observe(document.body);
-    window.addEventListener('load', () => { pin(); firstField?.focus({ preventScroll: true }); }, { once: true });
+    window.addEventListener('load', pin, { once: true });
     document.fonts?.ready.then(pin);
     setTimeout(() => ro.disconnect(), 4000);
   }
+
+  // Copy email address
+  const copyBtn = document.getElementById('copy-email');
+  const oldCopy = text => {                           // for browsers without the clipboard API
+    const t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.className = 'copy-helper';
+    document.body.append(t); t.select();
+    const ok = document.execCommand('copy');
+    t.remove(); return ok;
+  };
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email;
+    let ok = false;
+    try { await navigator.clipboard.writeText(email); ok = true; } catch { ok = oldCopy(email); }
+    copyBtn.textContent = ok ? 'Copied' : email;
+    if (ok) setTimeout(() => { copyBtn.textContent = 'Copy email address'; }, 2000);
+  });
 })();

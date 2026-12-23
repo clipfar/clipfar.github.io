@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ClipFar — Stream clipping</title>
 <meta name="description" content="We cut your streams into vertical clips for TikTok, Shorts and Reels. 5 clips for $25, in 48 hours. You don't pay if you don't like them.">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Poppins:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2412">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"ClipFar","url":"https://clipfar.github.io/","logo":"https://clipfar.github.io/assets/img/icon-512.png","description":"Vertical clips from streams, ready for TikTok, YouTube Shorts and Reels.","makesOffer":[
 {"@type":"Offer","name":"First 5 clips","description":"5 clips delivered in 48 hours. You don't pay if you don't like them.","price":"25","priceCurrency":"USD"},
@@ -192,42 +192,19 @@
 </section>
 
 <!-- CONTACT -->
-<section class="section contact" id="contact-section" aria-labelledby="contact-title">
+<section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="contact-card glass reveal">
       <div class="contact-intro">
         <img class="contact-logo" src="assets/img/logo-480.webp" width="160" height="160" alt="ClipFar logo: a striped yellow sunset with two palm trees" loading="lazy">
         <h2 id="contact-title">Send your channel.<br><span class="grad">Get 5 clips for $25.</span></h2>
-        <p class="sub">Delivered in 48 hours. You don't pay if you don't like them. We reply by email.</p>
-        <p class="email-line">Or write to us:<br><a class="email" href="mailto:clipfar24@gmail.com">clipfar24@gmail.com</a></p>
       </div>
-
-      <form class="cform" id="contact" action="https://formsubmit.co/6e9c66bb2b443353e428c218ac2c2edb" method="POST" accept-charset="UTF-8">
-        <input type="hidden" name="_subject" value="New ClipFar request">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://clipfar.github.io/thanks.html">
-        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-
-        <div class="field">
-          <label for="f-name">Name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80">
-        </div>
-        <div class="field">
-          <label for="f-email">Email <span class="req">required</span></label>
-          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120">
-        </div>
-        <div class="field">
-          <label for="f-channel">Channel link <span class="req">required</span></label>
-          <input id="f-channel" name="channel" type="text" inputmode="url" autocomplete="url" placeholder="twitch.tv/yourname" required maxlength="200">
-        </div>
-        <div class="field">
-          <label for="f-msg">Message</label>
-          <textarea id="f-msg" name="message" rows="4" maxlength="2000"></textarea>
-        </div>
-        <button class="btn btn-primary btn-lg btn-block" type="submit">Get 5 clips for $25</button>
-        <p class="form-note">Sent by email through FormSubmit. See our <a href="privacy.html">Privacy Policy</a>.</p>
-      </form>
+      <div class="contact-actions">
+        <a class="btn btn-primary btn-lg btn-block" href="mailto:clipfar24@gmail.com?subject=5%20clips%20for%20%2425&amp;body=My%20channel%3A%20">Email us your channel</a>
+        <a class="btn btn-ghost btn-lg btn-block" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=clipfar24@gmail.com&amp;su=5%20clips%20for%20%2425&amp;body=My%20channel%3A%20" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+        <button class="btn btn-ghost btn-sm" id="copy-email" type="button" data-email="clipfar24@gmail.com" aria-live="polite">Copy email address</button>
+        <p class="contact-note">Just send your channel link. We reply by email.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -246,6 +223,6 @@
   <p class="wrap foot-note">The streamers in our samples are not clients. ClipFar is not affiliated with or endorsed by them, or by Twitch, YouTube, TikTok, Instagram or any game shown.</p>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=2412" defer></script>
 </body>
 </html>

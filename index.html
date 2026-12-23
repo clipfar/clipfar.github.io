@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ClipFar — Stream clipping</title>
-<meta name="description" content="Vertical clips from your Twitch, Kick or YouTube streams, ready for TikTok, YouTube Shorts and Reels. Your first three clips are free.">
+<meta name="description" content="We cut your streams into vertical clips for TikTok, Shorts and Reels. 5 clips for $25, in 48 hours. You don't pay if you don't like them.">
 <link rel="canonical" href="https://clipfar.github.io/">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ClipFar">
 <meta property="og:url" content="https://clipfar.github.io/">
 <meta property="og:title" content="ClipFar — You stream. We cut the clips.">
-<meta property="og:description" content="Vertical clips from your streams, ready to post. First three free.">
+<meta property="og:description" content="5 clips for $25, in 48 hours. You don't pay if you don't like them.">
 <meta property="og:image" content="https://clipfar.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ClipFar logo: a striped sunset with palm trees, and the words You stream. We cut the clips.">
+<meta property="og:image:alt" content="ClipFar logo: a striped sunset with palm trees, and the words You stream. We cut the clips. 5 clips for $25, in 48 hours.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://clipfar.github.io/assets/img/og.png">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -30,10 +30,8 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"ClipFar","url":"https://clipfar.github.io/","logo":"https://clipfar.github.io/assets/img/icon-512.png","description":"Vertical clips from streams, ready for TikTok, YouTube Shorts and Reels.","makesOffer":[
-{"@type":"Offer","name":"Trial week","price":"29","priceCurrency":"USD"},
-{"@type":"Offer","name":"Starter","price":"59","priceCurrency":"USD"},
-{"@type":"Offer","name":"Growth","price":"119","priceCurrency":"USD"},
-{"@type":"Offer","name":"Full","price":"249","priceCurrency":"USD"}]}
+{"@type":"Offer","name":"First 5 clips","description":"5 clips delivered in 48 hours. You don't pay if you don't like them.","price":"25","priceCurrency":"USD"},
+{"@type":"Offer","name":"Monthly","description":"20 clips a month","price":"99","priceCurrency":"USD"}]}
 </script>
 </head>
 <body>
@@ -45,42 +43,68 @@
     <span>ClipFar</span>
   </a>
   <nav class="nav" aria-label="Main">
-    <a href="#proof">Proof</a>
-    <a href="#showreel">Showreel</a>
+    <a href="#samples">Samples</a>
     <a href="#how">How it works</a>
-    <a href="#plans">Plans</a>
+    <a href="#price">Price</a>
     <a href="#faq">FAQ</a>
+    <a href="#contact" data-contact>Contact</a>
   </nav>
-  <a class="btn btn-sm btn-ghost" href="#contact" data-contact>Contact</a>
 </header>
 
 <main id="main">
 
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-title">
-  <canvas class="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-fallback" aria-hidden="true">
-    <div class="fb-sun"></div>
-    <div class="fb-grid"></div>
-    <div class="fb-phone"><img src="assets/img/hero-poster.webp" alt="A ClipFar vertical clip playing on a phone: IShowSpeed reacting on facecam above GTA 6 gameplay" width="360" height="640"></div>
-  </div>
-  <div class="hero-scrim" aria-hidden="true"></div>
-
+  <div class="hero-bg" aria-hidden="true"><div class="fb-sun"></div><div class="fb-grid"></div></div>
   <div class="hero-inner wrap">
     <div class="hero-copy">
-      <p class="eyebrow">Stream clipping · TikTok · Shorts · Reels</p>
       <h1 id="hero-title">You stream.<br><span class="grad">We cut the clips.</span></h1>
-      <p class="lede">Vertical clips from your streams, ready to post. The first three are free, so you judge the work before you pay a cent.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#contact" data-contact>Get 3 free clips</a>
-        <a class="btn btn-ghost" href="#plans">See plans</a>
-      </div>
-      <ul class="hero-facts" aria-label="Key facts">
-        <li>No password</li>
-        <li>No watermark</li>
-      </ul>
+      <p class="lede">Vertical clips for TikTok, Shorts and Reels.</p>
+      <p class="lede lede-also">Podcasts and YouTube videos too.</p>
+      <p class="offer"><b>5 clips for $25, in 48 hours.</b> You don't pay if you don't like them.</p>
+      <a class="btn btn-primary btn-lg" href="#contact" data-contact>Get 5 clips for $25</a>
     </div>
-    <div class="hero-stage" aria-hidden="true"></div>
+    <div class="hero-phone"><div class="phone-frame">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/img/samples/botez-checkmate.webp" width="432" height="768" aria-label="Sample clip, no sound: Botez walks into checkmate. Botez is not a client."><source src="assets/video/hero-sample.mp4" type="video/mp4"></video>
+    </div><p class="hero-note">Sample from a public stream. Not a client.</p></div>
+  </div>
+</section>
+
+<!-- SAMPLES -->
+<section class="section proof" id="samples" aria-labelledby="samples-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Samples</p>
+      <h2 id="samples-title">Six clips we cut.</h2>
+      <p class="sub"><b>These streamers are not our clients</b> and have no connection with ClipFar. We cut these from public streams to show our work.</p>
+    </div>
+    <div class="shorts">
+      <article class="short reveal">
+        <div class="phone-frame"><video class="sample" controls playsinline preload="none" poster="assets/img/samples/botez-checkmate.webp" width="540" height="960" aria-label="Sample clip: Botez walks into checkmate"><source src="assets/video/samples/botez-checkmate.mp4" type="video/mp4"><a href="assets/video/samples/botez-checkmate.mp4">Watch this clip (MP4)</a></video></div>
+        <h3>Botez walks into checkmate</h3><p class="who">Botez · not a client</p>
+      </article>
+      <article class="short reveal">
+        <div class="phone-frame"><video class="sample" controls playsinline preload="none" poster="assets/img/samples/jynxzi-back-rank.webp" width="540" height="960" aria-label="Sample clip: Jynxzi misses the back rank mate"><source src="assets/video/samples/jynxzi-back-rank.mp4" type="video/mp4"><a href="assets/video/samples/jynxzi-back-rank.mp4">Watch this clip (MP4)</a></video></div>
+        <h3>Jynxzi misses the back rank mate</h3><p class="who">Jynxzi · not a client</p>
+      </article>
+      <article class="short reveal">
+        <div class="phone-frame"><video class="sample" controls playsinline preload="none" poster="assets/img/samples/peter-gta-crash.webp" width="540" height="960" aria-label="Sample clip: No repairs in GTA 6. Then this."><source src="assets/video/samples/peter-gta-crash.mp4" type="video/mp4"><a href="assets/video/samples/peter-gta-crash.mp4">Watch this clip (MP4)</a></video></div>
+        <h3>No repairs in GTA 6. Then this.</h3><p class="who">Peter · not a client</p>
+      </article>
+      <article class="short reveal">
+        <div class="phone-frame"><video class="sample" controls playsinline preload="none" poster="assets/img/samples/caseoh-locker.webp" width="540" height="960" aria-label="Sample clip: Someone was behind the locker door"><source src="assets/video/samples/caseoh-locker.mp4" type="video/mp4"><a href="assets/video/samples/caseoh-locker.mp4">Watch this clip (MP4)</a></video></div>
+        <h3>Someone was behind the locker door</h3><p class="who">CaseOh · not a client</p>
+      </article>
+      <article class="short reveal">
+        <div class="phone-frame"><video class="sample" controls playsinline preload="none" poster="assets/img/samples/kai-tesseract.webp" width="540" height="960" aria-label="Sample clip: Kai won't touch the Tesseract"><source src="assets/video/samples/kai-tesseract.mp4" type="video/mp4"><a href="assets/video/samples/kai-tesseract.mp4">Watch this clip (MP4)</a></video></div>
+        <h3>Kai won't touch the Tesseract</h3><p class="who">Kai Cenat · not a client</p>
+      </article>
+      <article class="short reveal">
+        <div class="phone-frame"><video class="sample" controls playsinline preload="none" poster="assets/img/samples/lacy-wrong-answer.webp" width="540" height="960" aria-label="Sample clip: Lacy asks his AI for a wrong answer"><source src="assets/video/samples/lacy-wrong-answer.mp4" type="video/mp4"><a href="assets/video/samples/lacy-wrong-answer.mp4">Watch this clip (MP4)</a></video></div>
+        <h3>Lacy asks his AI for a wrong answer</h3><p class="who">Lacy · not a client</p>
+      </article>
+    </div>
+    <p class="reel-link">More: <a href="assets/video/showreel.mp4" target="_blank" rel="noopener">Watch our 51-second showreel (earlier editing style)</a></p>
   </div>
 </section>
 
@@ -93,84 +117,13 @@
       <p class="sub">We find the moment and rebuild it for a vertical screen. Here's what's in every clip.</p>
     </div>
     <ol class="spec-list">
-      <li class="glass reveal"><span class="n">01</span><div><b>15 to 45 seconds</b><span>Starts on the action, not two hours in.</span></div></li>
-      <li class="glass reveal"><span class="n">02</span><div><b>Your face, big</b><span>In a bubble, with the game around it.</span></div></li>
-      <li class="glass reveal"><span class="n">03</span><div><b>Word-by-word captions</b><span>Checked for names and game terms.</span></div></li>
-      <li class="glass reveal"><span class="n">04</span><div><b>A true hook</b><span>It says what actually happens.</span></div></li>
+      <li class="glass reveal"><span class="n">01</span><div><b>One clear moment</b><span>Most clips run 10 to 30 seconds and get to the point fast.</span></div></li>
+      <li class="glass reveal"><span class="n">02</span><div><b>Made for a phone</b><span>You above the game, or you full screen.</span></div></li>
+      <li class="glass reveal"><span class="n">03</span><div><b>Bold captions</b><span>Checked for names and game terms, and kept off your face.</span></div></li>
+      <li class="glass reveal"><span class="n">04</span><div><b>A true title</b><span>It says what actually happens.</span></div></li>
       <li class="glass reveal"><span class="n">05</span><div><b>Swears bleeped</b><span>Or left in. Your call.</span></div></li>
-      <li class="glass reveal"><span class="n">06</span><div><b>No ClipFar watermark</b><span>The clips are yours.</span></div></li>
+      <li class="glass reveal"><span class="n">06</span><div><b>No ClipFar tag on yours</b><span>The @ClipFar tag is only on our samples.</span></div></li>
     </ol>
-  </div>
-</section>
-
-<!-- PROOF -->
-<section class="section proof" id="proof" aria-labelledby="proof-title">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Proof</p>
-      <h2 id="proof-title">Our best three. Real numbers.</h2>
-      <p class="sub">YouTube Shorts from our own channel, <a href="https://www.youtube.com/@ClipFarr/shorts" target="_blank" rel="noopener noreferrer">@ClipFarr</a>. Views as of 27 Nov 2026. Most of our Shorts get far fewer.</p>
-    </div>
-
-    <div class="shorts">
-      <article class="short reveal">
-        <div class="phone3d"><div class="phone-frame">
-          <button class="yt" type="button" data-id="4m6ERdcVTFE" aria-label="Play Short: Jason DIDN'T wash his hands">
-            <img src="assets/img/short-wash.webp" alt="Thumbnail: IShowSpeed on facecam, caption He didn't wash his hands" width="432" height="768" loading="lazy" decoding="async">
-            <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-          </button>
-        </div></div>
-        <p class="views"><strong>~13K</strong> views</p>
-        <h3>Jason DIDN'T wash his hands</h3>
-        <a class="yt-link" href="https://www.youtube.com/shorts/4m6ERdcVTFE" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
-      </article>
-
-      <article class="short reveal">
-        <div class="phone3d"><div class="phone-frame">
-          <button class="yt" type="button" data-id="VwnMVW5Aao0" aria-label="Play Short: Speed stole grandma's scooter">
-            <img src="assets/img/short-grandma.webp" alt="Thumbnail: IShowSpeed on facecam, caption He stole her scooter" width="432" height="768" loading="lazy" decoding="async">
-            <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-          </button>
-        </div></div>
-        <p class="views"><strong>~7.7K</strong> views</p>
-        <h3>Speed stole grandma's scooter</h3>
-        <a class="yt-link" href="https://www.youtube.com/shorts/VwnMVW5Aao0" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
-      </article>
-
-      <article class="short reveal">
-        <div class="phone3d"><div class="phone-frame">
-          <button class="yt" type="button" data-id="wux6TuMw1Vg" aria-label="Play Short: GTA 6 dropped and Speed did a backflip">
-            <img src="assets/img/short-backflip.webp" alt="Thumbnail: IShowSpeed on facecam, caption GTA VI dropped, he backflipped" width="432" height="768" loading="lazy" decoding="async">
-            <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-          </button>
-        </div></div>
-        <p class="views"><strong>~7.6K</strong> views</p>
-        <h3>GTA 6 dropped and Speed did a backflip</h3>
-        <a class="yt-link" href="https://www.youtube.com/shorts/wux6TuMw1Vg" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
-      </article>
-    </div>
-
-    <p class="honest reveal">Cut from public IShowSpeed GTA 6 streams. IShowSpeed is not a client, and we're not connected with him. Views depend on many things, so we don't promise any.</p>
-  </div>
-</section>
-
-<!-- SHOWREEL -->
-<section class="section reel" id="showreel" aria-labelledby="reel-title">
-  <div class="wrap reel-wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Showreel</p>
-      <h2 id="reel-title">Watch the showreel.</h2>
-      <p class="sub">51 seconds of clips we've cut: the hook in the first second, big captions, and facecam and gameplay stacked for a phone screen.</p>
-    </div>
-    <div class="reel-phone reveal">
-      <div class="phone3d"><div class="phone-frame">
-        <video class="reel-video" controls playsinline preload="none" poster="assets/img/showreel-poster.webp" width="720" height="1280" aria-label="ClipFar showreel, 51 seconds">
-          <source src="assets/video/showreel.mp4" type="video/mp4">
-          <a href="assets/video/showreel.mp4">Download the showreel (MP4)</a>
-        </video>
-      </div></div>
-    </div>
-    <p class="honest reveal">Cut from public streams. The streamers shown are not clients unless we say so, and they aren't connected with ClipFar.</p>
   </div>
 </section>
 
@@ -179,81 +132,42 @@
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">How it works</p>
-      <h2 id="how-title">Four steps. The first one's free.</h2>
+      <h2 id="how-title">Three steps.</h2>
     </div>
     <ol class="steps">
-      <li class="glass step reveal"><span class="n">01</span><h3>Send your channel</h3><p>We cut 3 clips from a recent stream. Free, and yours to post.</p></li>
-      <li class="glass step reveal"><span class="n">02</span><h3>Tell us what to change</h3><p>Captions, bleeps, colours, what not to clip.</p></li>
-      <li class="glass step reveal"><span class="n">03</span><h3>Try a week or pick a plan</h3><p>Paid monthly, in advance.</p></li>
-      <li class="glass step reveal"><span class="n">04</span><h3>Keep streaming</h3><p>Clips land in your folder, ready to post.</p></li>
+      <li class="glass step reveal"><span class="n">01</span><h3>Send your channel</h3><p>Tell us what you'd like clipped, and what to leave out.</p></li>
+      <li class="glass step reveal"><span class="n">02</span><h3>Get 5 clips in 48 hours</h3><p>You watch them before you pay anything.</p></li>
+      <li class="glass step reveal"><span class="n">03</span><h3>Like them? Pay $25.</h3><p>If you don't like them, you don't pay.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- PLANS -->
-<section class="section plans" id="plans" aria-labelledby="plans-title">
+<!-- PRICE -->
+<section class="section plans" id="price" aria-labelledby="price-title">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Plans</p>
-      <h2 id="plans-title">Flat monthly price.</h2>
+      <p class="eyebrow">Price</p>
+      <h2 id="price-title">Start with 5 clips.</h2>
     </div>
-
-    <div class="founding reveal">
-      <span class="tag">Founding offer</span>
-      <p>The first 3 streamers who sign up get <b>20% off</b> any plan.</p>
-    </div>
-
     <div class="plan-grid">
-      <article class="glass plan plan-trial reveal">
-        <h3>Trial week</h3>
-        <p class="price"><span>$29</span> once</p>
-        <ul>
-          <li>5 clips in 7 days</li>
-          <li>Take a plan within 7 days and the $29 comes off your first month</li>
-          <li>Extra clips $6 each</li>
-        </ul>
-        <a class="btn btn-ghost" href="#contact" data-contact data-plan="Trial ($29)">Start the trial</a>
-      </article>
-
-      <article class="glass plan reveal">
-        <h3>Starter</h3>
-        <p class="price"><span>$59</span> / month</p>
-        <ul>
-          <li><b>12 clips</b> a month</li>
-          <li>1 stream a week</li>
-          <li>Delivered within 72 hours</li>
-          <li>Captions, facecam bubble, hook, bleeps</li>
-          <li>1 fix per clip</li>
-        </ul>
-        <a class="btn btn-ghost" href="#contact" data-contact data-plan="Starter ($59/month)">Choose Starter</a>
-      </article>
-
       <article class="glass plan plan-hot reveal">
-        <h3>Growth</h3>
-        <p class="price"><span>$119</span> / month</p>
+        <h3>First 5 clips</h3>
+        <p class="price"><span>$25</span> once</p>
         <ul>
-          <li><b>30 clips</b> a month</li>
-          <li>Up to 3 streams a week</li>
-          <li>Delivered within 48 hours</li>
-          <li>Everything in Starter</li>
-          <li>Titles, captions, hashtags and covers</li>
-          <li>Monthly look at what worked</li>
+          <li><b>5 clips</b> from your stream</li>
+          <li>Delivered in 48 hours</li>
+          <li>You don't pay if you don't like them</li>
         </ul>
-        <a class="btn btn-primary" href="#contact" data-contact data-plan="Growth ($119/month)">Choose Growth</a>
+        <a class="btn btn-primary" href="#contact" data-contact>Get 5 clips for $25</a>
       </article>
-
       <article class="glass plan reveal">
-        <h3>Full</h3>
-        <p class="price"><span>$249</span> / month</p>
+        <h3>Then, if you want more</h3>
+        <p class="price"><span>$99</span> / month</p>
         <ul>
-          <li><b>60 clips</b> a month</li>
-          <li>Up to 5 streams a week</li>
-          <li>Delivered within 36 hours</li>
-          <li>Everything in Growth</li>
-          <li>2 fixes per clip</li>
-          <li>We schedule your YouTube Shorts. No password needed</li>
+          <li><b>20 clips</b> a month</li>
+          <li>Same style and checks as your first 5</li>
+          <li>Stop any month: tell us before the next one starts</li>
         </ul>
-        <a class="btn btn-ghost" href="#contact" data-contact data-plan="Full ($249/month)">Choose Full</a>
       </article>
     </div>
   </div>
@@ -267,7 +181,8 @@
       <h2 id="faq-title">Straight answers.</h2>
     </div>
     <div class="faq-list">
-      <details class="glass reveal" open><summary>Do you need my password?</summary><p>No, never. YouTube scheduling uses channel permissions. For TikTok and Instagram you get files ready to post.</p></details>
+      <details class="glass reveal" open><summary>Do you need my password?</summary><p>No, never. You get files ready to post.</p></details>
+      <details class="glass reveal"><summary>What if I don't like the clips?</summary><p>Then you don't pay for the first 5. You see them before you pay.</p></details>
       <details class="glass reveal"><summary>Do you use AI?</summary><p>Yes, to help find moments and edit. Every clip is watched and checked before you get it.</p></details>
       <details class="glass reveal"><summary>Will I get views?</summary><p>We can't promise that. We promise the clips, on time. No bots, no bought views.</p></details>
       <details class="glass reveal"><summary>Who owns the clips?</summary><p>You do. We only show your clips publicly if you say yes.</p></details>
@@ -282,8 +197,9 @@
     <div class="contact-card glass reveal">
       <div class="contact-intro">
         <img class="contact-logo" src="assets/img/logo-480.webp" width="160" height="160" alt="ClipFar logo: a striped yellow sunset with two palm trees" loading="lazy">
-        <h2 id="contact-title">Send your channel.<br><span class="grad">Get 3 clips.</span></h2>
-        <p class="sub">Tell us your channel and the game you stream. We reply by email with your 3 free clips, or with questions about the plan you picked.</p>
+        <h2 id="contact-title">Send your channel.<br><span class="grad">Get 5 clips for $25.</span></h2>
+        <p class="sub">Delivered in 48 hours. You don't pay if you don't like them. We reply by email.</p>
+        <p class="email-line">Or write to us:<br><a class="email" href="mailto:clipfar24@gmail.com">clipfar24@gmail.com</a></p>
       </div>
 
       <form class="cform" id="contact" action="https://formsubmit.co/6e9c66bb2b443353e428c218ac2c2edb" method="POST" accept-charset="UTF-8">
@@ -305,36 +221,11 @@
           <label for="f-channel">Channel link <span class="req">required</span></label>
           <input id="f-channel" name="channel" type="text" inputmode="url" autocomplete="url" placeholder="twitch.tv/yourname" required maxlength="200">
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-platform">Platform</label>
-            <select id="f-platform" name="platform">
-              <option>Twitch</option>
-              <option>Kick</option>
-              <option>YouTube</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-game">Game you stream</label>
-            <input id="f-game" name="game" type="text" maxlength="80">
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-plan">Plan</label>
-          <select id="f-plan" name="plan">
-            <option>Not sure yet</option>
-            <option>Trial ($29)</option>
-            <option>Starter ($59/month)</option>
-            <option>Growth ($119/month)</option>
-            <option>Full ($249/month)</option>
-          </select>
-        </div>
         <div class="field">
           <label for="f-msg">Message</label>
           <textarea id="f-msg" name="message" rows="4" maxlength="2000"></textarea>
         </div>
-        <button class="btn btn-primary btn-lg btn-block" type="submit">Get 3 free clips</button>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Get 5 clips for $25</button>
         <p class="form-note">Sent by email through FormSubmit. See our <a href="privacy.html">Privacy Policy</a>.</p>
       </form>
     </div>
@@ -349,10 +240,10 @@
     <nav class="foot-links" aria-label="Legal">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
-      <span class="foot-email">clipfar24@gmail.com</span>
+      <a class="foot-email" href="mailto:clipfar24@gmail.com">clipfar24@gmail.com</a>
     </nav>
   </div>
-  <p class="wrap foot-note">IShowSpeed, GTA, YouTube, TikTok and Instagram are trademarks of their owners. ClipFar is not affiliated with or endorsed by them.</p>
+  <p class="wrap foot-note">The streamers in our samples are not clients. ClipFar is not affiliated with or endorsed by them, or by Twitch, YouTube, TikTok, Instagram or any game shown.</p>
 </footer>
 
 <script src="assets/js/main.js" defer></script>
